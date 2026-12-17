@@ -32,8 +32,8 @@ and store it in the root directory of the project. Make sure you understand it!
 >
 > The file starts two services with a single command:
 >
-> - **Loki** — the log storage backend. Your app sends logs here.
-> - **Grafana** — the web UI you use to explore those logs.
+> - **Loki**: the log storage backend. Your app sends logs here.
+> - **Grafana**: the web UI you use to explore those logs.
 >
 > ```yaml
 > services:
@@ -51,7 +51,7 @@ and store it in the root directory of the project. Make sure you understand it!
 >       - loki                    # wait for Loki to start first
 > ```
 >
-> **🔌 What is a network — and why do we need one?**
+> **🔌 What is a network, and why do we need one?**
 >
 > Each Docker container is like a **separate mini-computer**. By default they cannot talk to each other.
 > A Docker network connects them, like plugging them together with a network cable (or connecting them to the same switch).
@@ -64,7 +64,7 @@ and store it in the root directory of the project. Make sure you understand it!
 >
 > Both `loki` and `grafana` are attached to the `observability` network.
 > Inside this network, containers can reach each other **by their service name**.
-> That is why later you set Grafana's Loki URL to `http://loki:3100` — `loki` is simply the service name, resolved automatically within the network.
+> That is why later you set Grafana's Loki URL to `http://loki:3100`: `loki` is simply the service name, resolved automatically within the network.
 >
 > Without the shared network, Grafana could not reach Loki at all.
 
